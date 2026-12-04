@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import '../styles/index.css';
 import MotionProvider from '@/components/MotionProvider';
-import { site, seo } from '@/data/site';
+import { offices, seo, site } from '@/data/site';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -20,6 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: '#111111',
 };
 
 export const metadata: Metadata = {
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [{ url: site.logo, type: 'image/png' }],
+    apple: [{ url: site.logo }],
   },
 };
 
@@ -63,11 +65,36 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'Organization',
+              '@type': 'ProfessionalService',
+              '@id': `${site.url}#organization`,
               name: site.name,
               url: site.url,
               logo: `${site.url}${site.logo}`,
+              image: `${site.url}/assets/images/brand/og-image.png`,
               description: seo.ogDescription,
+              email: site.email,
+              telephone: offices[0]?.phones[0],
+              areaServed: offices.map((office) => office.country),
+              contactPoint: offices.flatMap((office) =>
+                office.phones.map((phone) => ({
+                  '@type': 'ContactPoint',
+                  telephone: phone,
+                  email: office.email,
+                  contactType: 'customer service',
+                  areaServed: office.country,
+                  availableLanguage: ['en'],
+                }))
+              ),
+              location: offices.map((office) => ({
+                '@type': 'Place',
+                name: `${site.name} - ${office.country}`,
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: office.addressLines.join(', '),
+                  addressCountry: office.country === 'Singapore' ? 'SG' : 'LK',
+                },
+                telephone: office.phones[0],
+              })),
             }),
           }}
         />

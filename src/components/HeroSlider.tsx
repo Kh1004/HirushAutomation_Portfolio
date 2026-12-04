@@ -44,6 +44,8 @@ export default function HeroSlider() {
           alt={site.name}
           fill
           priority
+          fetchPriority="high"
+          quality={72}
           sizes="100vw"
           referrerPolicy="no-referrer"
           className="object-cover object-center"
@@ -126,6 +128,9 @@ export default function HeroSlider() {
                           src={current.image}
                           alt={current.label}
                           fill
+                          priority={activeSlide === 0}
+                          fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
+                          quality={72}
                           sizes="(max-width: 1024px) 100vw, 480px"
                           referrerPolicy="no-referrer"
                           className="object-cover object-center"
