@@ -37,7 +37,7 @@ export default function HeroSlider() {
       {/* Full-Viewport Parallax Background */}
       <motion.div
         style={{ y: bgY, scale: bgScale }}
-        className="absolute inset-0 opacity-35 pointer-events-none will-change-transform"
+        className="absolute inset-0 opacity-100 pointer-events-none will-change-transform"
       >
         <Image
           src={hero.backgroundImage}
@@ -50,7 +50,7 @@ export default function HeroSlider() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#111111]/80 via-[#111111]/65 to-[#111111]"
+          className="absolute inset-0 bg-gradient-to-b from-[#111111]/55 via-[#111111]/35 to-[#111111]/85"
         />
       </motion.div>
 
@@ -113,13 +113,13 @@ export default function HeroSlider() {
               >
                 <div className="rounded-xl overflow-hidden border border-white/15 bg-[#18181B] shadow-2xl">
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#111111]">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence initial={false}>
                       <motion.div
                         key={current.id}
-                        initial={{ opacity: 0, scale: 1.04 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        initial={{ opacity: 0, x: 36 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -36 }}
+                        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                         className="absolute inset-0"
                       >
                         <Image

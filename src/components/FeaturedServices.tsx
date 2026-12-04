@@ -24,13 +24,7 @@ export default function FeaturedServices() {
       className="bg-white py-14 md:py-16 scroll-mt-20 border-b border-neutral-200"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-9"
-        >
+        <div className="mb-9">
           <p className="text-[13px] font-semibold text-[#B81005] tracking-wide mb-1.5">
             {servicesSection.eyebrow}
           </p>
@@ -40,7 +34,7 @@ export default function FeaturedServices() {
           >
             {servicesSection.heading}
           </h2>
-        </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
