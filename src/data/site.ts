@@ -416,7 +416,7 @@ export const tools: Tool[] = [
 /* 8. HIRUSHCORE PRODUCTS */
 export const productsSection = {
   eyebrow: 'Products',
-  heading: 'HirushCore',
+  heading: 'HirushCore Product Suite',
 };
 
 export const products: Product[] = [
@@ -544,7 +544,7 @@ export const projectGallery: GalleryItem[] = [
   {
     id: 'gallery-datacenter',
     label: '',
-    image: '/assets/aistudio/project1_5bc6bd0f.png',
+    image: '/assets/aistudio/flow.png',
   },
   {
     id: 'gallery-chiller',
@@ -570,6 +570,16 @@ export const projectGallery: GalleryItem[] = [
     id: 'gallery-redmart',
     label: '',
     image: '/assets/aistudio/rec.png',
+  }, 
+  {
+    id: 'gallery-filter',
+    label: '',
+    image: '/assets/aistudio/Filtration.png',
+  },
+  {
+    id: 'gallery-jcet',
+    label: '',
+    image: '/assets/aistudio/ject.png',
   },
 ];
 
