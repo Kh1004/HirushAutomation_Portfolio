@@ -31,7 +31,7 @@ hirush_portfolio/
 │       ├── bg.jpg               # Hero background
 │       ├── logo.png             # Header logo + metadata icon
 │       ├── og-image.png         # 1200×630 social card
-│       ├── no_image.png         # AppImage fallback
+│       ├── common/no-image.png         # AppImage fallback
 │       └── projects/            # Empty except README.md — 22 project photos outstanding
 ├── src/
 │   ├── app/
@@ -145,7 +145,7 @@ Net effect: brand red `#B81005` is repeated ~60× as a literal, and `tailwind.co
 - Remote hosts allow-listed in `image-hosts.config.mjs` (unsplash, pexels, pixabay, `img.rocket.new`, `hirushautomation.com`) and injected into `next.config.mjs → images.remotePatterns`.
 - `HeroSlider` uses `<Image fill priority>` over `bg.jpg`.
 - `ProjectsSection.ProjectMedia` uses `<Image fill sizes="(max-width:767px) 92vw, …">` with `aspect-[16/10]` and returns **`null`** when `project.image` is falsy — so none of the 22 cards show media today.
-- `ui/AppImage.tsx` provides error fallback to `no_image.png` + `unoptimized` for external URLs; **it is not used by any section** (future-facing utility).
+- `ui/AppImage.tsx` provides error fallback to `common/no-image.png` + `unoptimized` for external URLs; **it is not used by any section** (future-facing utility).
 - `ui/AppLogo.tsx` defaults to `/assets/images/app_logo.png`, which does not exist; also unused.
 
 Project photo contract (from `public/assets/images/projects/README.md`): **16:10, 1600×1000, WebP/JPG, < 200 KB**, named `<project-id>.webp`, wired via `image` + `imageAlt` in `site.ts`.
@@ -157,7 +157,7 @@ Project photo contract (from `public/assets/images/projects/README.md`): **16:10
 | `metadataBase`, title, description | `layout.tsx` | ✅ from `seo` in `site.ts` |
 | Canonical | `layout.tsx` (`alternates.canonical = site.url`) | ✅ |
 | OpenGraph / Twitter | `layout.tsx` | ✅ local `og-image.png` |
-| Icons | `metadata.icons` → `/assets/images/logo.png` | ✅ but both `favicon.ico` files are unused |
+| Icons | `metadata.icons` → `/assets/images/brand/logo.png` | ✅ but both `favicon.ico` files are unused |
 | JSON-LD Organization | `layout.tsx:63` | ⚠ logo points to `img.rocket.new` (T-08) |
 | JSON-LD WebPage | `layout.tsx:78` | ✅ |
 | JSON-LD SoftwareApplication | `layout.tsx:91` | ⚠ describes "Engineering Services" as a free app — semantically loose |

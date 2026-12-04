@@ -1,8 +1,8 @@
 import type { StaticImageData } from 'next/image';
 
-import heroAutomationImg from '@/assets/images/hero_automation_control_1794657179916.jpg';
-import waterTreatmentImg from '@/assets/images/project_water_treatment_1794657181222.jpg';
-import factoryAutomationImg from '@/assets/images/project_factory_automation_1794657182281.jpg';
+import heroAutomationImg from '@/assets/images/hero/hero-automation-control.jpg';
+import waterTreatmentImg from '@/assets/images/projects/project-water-treatment.jpg';
+import factoryAutomationImg from '@/assets/images/projects/project-factory-automation.jpg';
 
 /* ============================================================================
  * SINGLE-FILE CONTENT CONFIGURATION
@@ -122,7 +122,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hirushautomation.co
 export const site = {
   name: 'Hirush Automation',
   legalName: 'Hirush Automation Pte Ltd',
-  logo: '/assets/images/logo.png',
+  logo: '/assets/images/brand/logo.png',
   email: 'admin@hirushautomation.com',
   url: siteUrl,
   domain: 'www.hirushautomation.com',
@@ -168,17 +168,17 @@ export const hero = {
   secondaryCta: { label: 'Request Consultation', href: '#contact' } as LinkItem,
   backgroundImage: heroAutomationImg as ImageSource,
   slides: [
-    { id: 'plc', label: 'PLC Programming', image: '/assets/aistudio/PLC_Programming.png' },
-    { id: 'hmi', label: 'HMI/SCADA Design', image: '/assets/aistudio/hmi_35e7747e.png' },
+    { id: 'plc', label: 'PLC Programming', image: '/assets/images/services/plc-programming.png' },
+    { id: 'hmi', label: 'HMI/SCADA Design', image: '/assets/images/services/hmi-scada-design.png' },
     {
       id: 'panel',
       label: 'Electrical & Control Panel',
-      image: '/assets/aistudio/control_panel_9f36a063.png',
+      image: '/assets/images/services/control-panel.png',
     },
     {
       id: 'embedded',
       label: 'Embedded Controller Design',
-      image: '/assets/aistudio/embedded_eb02073d.png',
+      image: '/assets/images/services/embedded-systems.png',
     },
   ],
 };
@@ -186,7 +186,7 @@ export const hero = {
 /* 4. ABOUT, MISSION & VISION */
 export const about = {
   title: 'About Us',
-  image: '/assets/aistudio/about_us.png' as ImageSource,
+  image: '/assets/images/about/about-us.png' as ImageSource,
   imageAlt: 'Electrical and Control Panel Engineering',
   intro: [
     'Hirush Automation Pte Ltd was established in Singapore as a distinguished Electrical, Control, and Automation Company. In addition to our presence in Singapore, Hirush Automation Pvt Ltd in Sri Lanka also contributes significantly to our success. Our expansion into Sri Lanka has been driven by the same commitment to excellence in Electrical, Control, and Automation services.',
@@ -234,7 +234,7 @@ export const services: Service[] = [
       'Testing, Commissioning & Support',
     ],
     icon: 'plc',
-    image: '/assets/aistudio/PLC_Programming.png',
+    image: '/assets/images/services/plc-programming.png',
   },
   {
     id: 'hmi-scada-design',
@@ -251,7 +251,7 @@ export const services: Service[] = [
       'Multi-Brand Platform Support',
     ],
     icon: 'hmi',
-    image: '/assets/aistudio/hmi_35e7747e.png',
+    image: '/assets/images/services/hmi-scada-design.png',
   },
   {
     id: 'electrical-control-panel',
@@ -268,7 +268,7 @@ export const services: Service[] = [
       'Drawing & Documentation Support',
     ],
     icon: 'panel',
-    image: '/assets/aistudio/control_panel_9f36a063.png',
+    image: '/assets/images/services/control-panel.png',
   },
   {
     id: 'iot-solutions',
@@ -285,7 +285,7 @@ export const services: Service[] = [
       'Predictive Maintenance Support',
     ],
     icon: 'iot',
-    image: '/assets/aistudio/IOT.png',
+    image: '/assets/images/services/iot-solutions.png',
   },
   {
     id: 'embedded-controller-design',
@@ -302,7 +302,7 @@ export const services: Service[] = [
       'Concept to Final Product',
     ],
     icon: 'embedded',
-    image: '/assets/aistudio/embedded_eb02073d.png',
+    image: '/assets/images/services/embedded-systems.png',
   },
 ];
 
@@ -356,7 +356,7 @@ export const tools: Tool[] = [
     category: 'Design Software',
     description: 'Professional 2D and 3D CAD design for electrical panel layouts and schematics.',
     icon: 'cad',
-    logo: '/assets/images/tools/autocad-icon.png',
+    logo: '/assets/images/tools/autocad.png',
   },
   {
     id: 'eplan-electric',
@@ -365,7 +365,7 @@ export const tools: Tool[] = [
     description:
       'Advanced electrical engineering design software for comprehensive project documentation.',
     icon: 'lines',
-    logo: '/assets/images/tools/EPL_Logo.png',
+    logo: '/assets/images/tools/eplan-electric.png',
   },
   {
     id: 'paneldraw',
@@ -382,7 +382,7 @@ export const tools: Tool[] = [
     category: 'Simulation Software',
     description: 'Power system simulation and analysis tool for electrical network studies.',
     icon: 'chart',
-    logo: '/assets/images/tools/PSCAD.png',
+    logo: '/assets/images/tools/pscad.png',
   },
   {
     id: 'siemens-tia-portal',
@@ -391,7 +391,7 @@ export const tools: Tool[] = [
     description:
       'Totally Integrated Automation Portal for Siemens S7 PLC programming and configuration.',
     icon: 'plc',
-    logo: '/assets/images/tools/TIA.png',
+    logo: '/assets/images/tools/siemens-tia-portal.png',
   },
   {
     id: 'allen-bradley',
@@ -400,7 +400,7 @@ export const tools: Tool[] = [
     description:
       'Rockwell Automation Studio 5000 for ControlLogix and CompactLogix PLC programming.',
     icon: 'plc',
-    logo: '/assets/images/tools/AllenBradley.png',
+    logo: '/assets/images/tools/allen-bradley.png',
   },
   {
     id: 'schneider-ecostruxure',
@@ -409,7 +409,7 @@ export const tools: Tool[] = [
     description:
       'EcoStruxure Automation Enterprise for Schneider Modicon PLC programming and configuration.',
     icon: 'plc',
-    logo: '/assets/images/tools/SchneiderEcoStruxure.png',
+    logo: '/assets/images/tools/schneider-ecostruxure.png',
   },
 ];
 
@@ -433,7 +433,7 @@ export const products: Product[] = [
       'Centralized system management',
     ],
     icon: 'scada',
-    image: '/assets/images/Products/HirushCore SCADA.png',
+    image: '/assets/images/products/hirushcore-scada.png',
   },
   {
     id: 'hirushcore-alert',
@@ -448,7 +448,7 @@ export const products: Product[] = [
       'Critical event escalation support',
     ],
     icon: 'alert',
-    image: '/assets/images/Products/HirushCore Alert.png',
+    image: '/assets/images/products/hirushcore-alert.png',
   },
   {
     id: 'hirushcore-sentinel',
@@ -462,7 +462,7 @@ export const products: Product[] = [
       'Web-based alarm dashboards',
     ],
     icon: 'sentinel',
-    image: '/assets/images/Products/HirushCore Sentinel.png',
+    image: '/assets/images/products/hirushcore-sentinel.png',
   },
   {
     id: 'hirushcore-data-collector',
@@ -477,7 +477,7 @@ export const products: Product[] = [
       'Integration with industrial applications',
     ],
     icon: 'collector',
-    image: '/assets/images/Products/HirushCore Data Collector.png',
+    image: '/assets/images/products/hirushcore-data-collector.png',
   },
   {
     id: 'hirushcore-appstudio',
@@ -492,7 +492,7 @@ export const products: Product[] = [
       'Secure user authentication',
     ],
     icon: 'appstudio',
-    image: '/assets/images/Products/HirushCore AppStudio.png',
+    image: '/assets/images/products/hirushcore-appstudio.png',
   },
   {
     id: 'hirushcore-app',
@@ -507,7 +507,7 @@ export const products: Product[] = [
       'Secure industrial connectivity',
     ],
     icon: 'app',
-    image: '/assets/images/Products/HirushCore App.png',
+    image: '/assets/images/products/hirushcore-app.png',
   },
 ];
 
@@ -532,54 +532,54 @@ export const projectGallery: GalleryItem[] = [
   {
     id: 'gallery-panel',
     label: '',
-    image: '/assets/aistudio/control_panel_9f36a063.png',
+    image: '/assets/images/services/control-panel.png',
   },
-  { id: 'gallery-plc', label: '', image: '/assets/aistudio/plc_48c8d680.png' },
-  { id: 'gallery-scada', label: '', image: '/assets/aistudio/hmi_35e7747e.png' },
+  { id: 'gallery-plc', label: '', image: '/assets/images/projects/gallery-plc.png' },
+  { id: 'gallery-scada', label: '', image: '/assets/images/services/hmi-scada-design.png' },
   {
     id: 'gallery-embedded',
     label: '',
-    image: '/assets/aistudio/embedded_eb02073d.png',
+    image: '/assets/images/services/embedded-systems.png',
   },
   {
     id: 'gallery-datacenter',
     label: '',
-    image: '/assets/aistudio/flow.png',
+    image: '/assets/images/projects/gallery-data-center-flow.png',
   },
   {
     id: 'gallery-chiller',
     label: '',
-    image: '/assets/aistudio/project4_3ca87e0c.png',
+    image: '/assets/images/industries/chiller-acmv.png',
   },
   {
     id: 'gallery-water',
     label: '',
-    image: '/assets/aistudio/project3_ea8a1936.png',
+    image: '/assets/images/industries/water-treatment.png',
   },
   {
     id: 'gallery-omni-logistic',
     label: '',
-    image: '/assets/aistudio/omni.png',
+    image: '/assets/images/projects/omni-logistics.png',
   },
   {
     id: 'gallery-tual',
     label: '',
-    image: '/assets/aistudio/tual.png',
+    image: '/assets/images/projects/tual.png',
   },
   {
     id: 'gallery-redmart',
     label: '',
-    image: '/assets/aistudio/rec.png',
+    image: '/assets/images/projects/redmart.png',
   }, 
   {
     id: 'gallery-filter',
     label: '',
-    image: '/assets/aistudio/Filtration.png',
+    image: '/assets/images/industries/filtration.png',
   },
   {
     id: 'gallery-jcet',
     label: '',
-    image: '/assets/aistudio/ject.png',
+    image: '/assets/images/industries/jet-fan-ventilation.png',
   },
 ];
 
@@ -774,7 +774,7 @@ export const projects: Project[] = [
     role: 'PLC Programming and SCADA/HMI Development',
     location: 'Sri Lanka',
     capability: 'plc',
-    image: '/assets/aistudio/OTV.png',
+    image: '/assets/images/projects/otv-veolia.png',
   },
   {
     id: 'bms-system-omni-logistics',
@@ -784,7 +784,7 @@ export const projects: Project[] = [
     role: 'PLC Programming and SCADA Development',
     location: 'Singapore',
     capability: 'plc',
-    image: '/assets/aistudio/omni.png',
+    image: '/assets/images/projects/omni-logistics.png',
   },
   {
     id: 'vertical-injector-ls-marine',
@@ -794,7 +794,7 @@ export const projects: Project[] = [
     role: 'PLC Programming and SCADA Development',
     location: 'Singapore',
     capability: 'plc',
-    image: '/assets/aistudio/project2_842d791d.png',
+    image: '/assets/images/projects/vertical-injector-ls-marine.png',
   },
   {
     id: 'ro-system-fn-foods',
@@ -819,7 +819,7 @@ export const industries: Industry[] = [
     description:
       'Solutions for controlling and monitoring water treatment processes, ensuring water quality and safety.',
     icon: 'water',
-    image: '/assets/aistudio/project3_ea8a1936.png',
+    image: '/assets/images/industries/water-treatment.png',
   },
   {
     id: 'gas-systems',
@@ -827,7 +827,7 @@ export const industries: Industry[] = [
     description:
       'Gas control systems offering precise control and safety measures for gas handling and distribution.',
     icon: 'gas',
-    image: '/assets/aistudio/Gas Systems.png',
+    image: '/assets/images/industries/gas-systems.png',
   },
   {
     id: 'data-centers',
@@ -835,7 +835,7 @@ export const industries: Industry[] = [
     description:
       'Advanced control and monitoring systems to optimize data center operations, ensuring reliability and efficiency.',
     icon: 'dataCenter',
-    image: '/assets/aistudio/IOT.png',
+    image: '/assets/images/services/iot-solutions.png',
   },
   {
     id: 'acmv',
@@ -843,7 +843,7 @@ export const industries: Industry[] = [
     description:
       'Climate control systems for air conditioning, mechanical ventilation, maintaining optimal conditions for comfort and productivity.',
     icon: 'acmv',
-    image: '/assets/aistudio/project4_3ca87e0c.png',
+    image: '/assets/images/industries/chiller-acmv.png',
   },
   {
     id: 'chiller-systems',
@@ -851,7 +851,7 @@ export const industries: Industry[] = [
     description:
       'Solutions for efficient cooling and temperature control essential for various industrial processes.',
     icon: 'chiller',
-    image: '/assets/aistudio/chiller_system.png',
+    image: '/assets/images/industries/chiller-system.png',
   },
   {
     id: 'climate-monitoring',
@@ -859,7 +859,7 @@ export const industries: Industry[] = [
     description:
       'Advanced climate monitoring solutions for environmental and industrial applications enabling data collection and analysis.',
     icon: 'climate',
-    image: '/assets/aistudio/Climate Monitoring.png',
+    image: '/assets/images/industries/climate-monitoring.png',
   },
   {
     id: 'manufacturing-factories',
@@ -867,7 +867,7 @@ export const industries: Industry[] = [
     description:
       'Controllers and monitoring systems that enhance manufacturing processes by ensuring precision, efficiency, and quality control.',
     icon: 'manufacturing',
-    image: '/assets/aistudio/control_panel_9f36a063.png',
+    image: '/assets/images/services/control-panel.png',
   },
 ];
 

@@ -205,7 +205,7 @@ Known defect: two `fadeInUp` keyframes exist (0.6 s vs 0.5 s) and duplicate `.an
 | Logo | `logo.png`, transparent, rendered ≤300×90 |
 | OG image | `og-image.png`, 1200×630, brand red + logo |
 | Project photos | 16:10, 1600×1000, WebP, ≤200 KB, named `<project-id>.webp` |
-| Fallback | `no_image.png` via `AppImage` (currently unused) |
+| Fallback | `common/no-image.png` via `AppImage` (currently unused) |
 | Icons | 1.5 px stroke, `currentColor`, single-colour line art — never filled multi-colour |
 
 ---

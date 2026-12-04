@@ -60,9 +60,9 @@ Build silently tolerates TS and ESLint failures (`typescript.ignoreBuildErrors`,
 | Nav labels/links | `nav` in `site.ts` |
 | Colours, fonts, spacing tokens | `tailwind.config.js` (+ `design.md`) |
 | Base element styles, scrollbar, focus ring | `src/styles/tailwind.css` |
-| Social share image | `public/assets/images/og-image.png` (1200×630) |
+| Social share image | `public/assets/images/brand/og-image.png` (1200×630) |
 | Hero background | `public/assets/images/bg.jpg` |
-| Logo | `public/assets/images/logo.png` |
+| Logo | `public/assets/images/brand/logo.png` |
 | Project photos | `public/assets/images/projects/<project-id>.webp` |
 | Robots / sitemap | `src/app/robots.ts`, `src/app/sitemap.ts` |
 | Icons | `src/components/icons/*.tsx` |
@@ -110,7 +110,7 @@ Everything else is a server component. `ui/AppIcon.tsx`, `ui/AppImage.tsx`, `ui/
 - **`ProjectsSection` media index is `index + 1` of the *filtered* list**, so numbering restarts on filter change and after "show more".
 - **Sticky header is ~120 px tall** (30 px bar + 90 px row); newly added anchored sections need `scroll-mt-32`.
 - **`HeroSlider` is not a slider.** It is a static hero; the name is legacy.
-- **`AppImage` defaults to `/assets/images/no_image.png`** on error and auto-`unoptimized` for `http(s)` sources — good pattern, just not adopted yet.
+- **`AppImage` defaults to `/assets/images/common/no-image.png`** on error and auto-`unoptimized` for `http(s)` sources — good pattern, just not adopted yet.
 - **`AppLogo` defaults to `/assets/images/app_logo.png`, which does not exist.** Unused; delete or fix.
 - **`data.txt` is the only client-authored source.** It is tracked in git; do not treat it as scratch.
 

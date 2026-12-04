@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/images/og-image.png',
+        url: '/assets/images/brand/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Hirush Automation engineering solutions for PLC programming and electrical control design',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: seo.twitterTitle,
     description: seo.twitterDescription,
-    images: ['/assets/images/og-image.png'],
+    images: ['/assets/images/brand/og-image.png'],
   },
   icons: {
     icon: [{ url: site.logo, type: 'image/png' }],

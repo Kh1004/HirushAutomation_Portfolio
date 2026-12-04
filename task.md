@@ -129,9 +129,9 @@ Effort: **S** < 1 h · **M** ≈ half day · **L** 1–3 days.
 ## T-08 · Structured-data logo is a third-party URL
 
 **Where:** `src/app/layout.tsx:71`
-**Problem:** `logo: "https://img.rocket.new/generatedImages/rocket_gen_img_13a747c68-1769707086868.png"` — a scaffold asset. The real logo is committed at `public/assets/images/logo.png`.
+**Problem:** `logo: "https://img.rocket.new/generatedImages/rocket_gen_img_13a747c68-1769707086868.png"` — a scaffold asset. The real logo is committed at `public/assets/images/brand/logo.png`.
 
-**Fix:** use `` `${site.url}/assets/images/logo.png` ``. While there, consider adding `address` per office from `offices` and `email` to the Organization node, and drop `SoftwareApplication` or correct its description (it currently describes the *services* as a free application).
+**Fix:** use `` `${site.url}/assets/images/brand/logo.png` ``. While there, consider adding `address` per office from `offices` and `email` to the Organization node, and drop `SoftwareApplication` or correct its description (it currently describes the *services* as a free application).
 
 **Done when:** no `rocket.new` URL remains in `layout.tsx`; JSON-LD validates in Google's Rich Results Test.
 
