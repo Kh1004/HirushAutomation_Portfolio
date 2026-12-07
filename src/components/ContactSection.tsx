@@ -18,6 +18,7 @@ export default function ContactSection() {
     message: '',
   });
   const [error, setError] = useState<string>('');
+  const [sending, setSending] = useState(false);
   const [submittedSummary, setSubmittedSummary] = useState<{
     name: string;
     email: string;
@@ -53,7 +54,7 @@ export default function ContactSection() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
@@ -71,21 +72,47 @@ export default function ContactSection() {
     }
 
     setError('');
-    setSubmittedSummary({
-      name: trimmedName,
-      email: trimmedEmail,
-      phone: trimmedPhone,
-      subject: trimmedSubject,
-      office: formData.office,
-    });
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      office: formData.office,
-      subject: '',
-      message: '',
-    });
+    setSending(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          phone: trimmedPhone,
+          office: formData.office,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as { error?: string } | null;
+      if (!res.ok) {
+        throw new Error(data?.error || 'Failed to send message');
+      }
+
+      setSubmittedSummary({
+        name: trimmedName,
+        email: trimmedEmail,
+        phone: trimmedPhone,
+        subject: trimmedSubject,
+        office: formData.office,
+      });
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        office: formData.office,
+        subject: '',
+        message: '',
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Could not send message.';
+      setError(message === 'Failed to send message' ? 'Could not send message. Please try again.' : message);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -202,7 +229,7 @@ export default function ContactSection() {
                   <div className="w-12 h-12 rounded-full bg-[#B81005]/10 text-[#B81005] flex items-center justify-center mb-4">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="text-[20px] font-bold text-[#111111] mb-2">Message Prepared</h3>
+                  <h3 className="text-[20px] font-bold text-[#111111] mb-2">Message Sent</h3>
                   <p className="text-[14px] text-[#555555] max-w-[420px] leading-[1.6] mb-5">
                     {submittedSummary.name}
                     {submittedSummary.phone ? ` · ${submittedSummary.phone}` : ''} · {submittedSummary.subject} ({submittedSummary.office})
@@ -370,10 +397,11 @@ export default function ContactSection() {
                     </a>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold text-white bg-[#B81005] hover:bg-[#940D05] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B81005]"
+                      disabled={sending}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-[14px] font-semibold text-white bg-[#B81005] hover:bg-[#940D05] disabled:opacity-60 disabled:cursor-not-allowed rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B81005]"
                     >
                       <Send className="w-4 h-4" />
-                      Send Message
+                      {sending ? 'Sending...' : 'Send Message'}
                     </button>
                   </div>
                 </motion.form>
