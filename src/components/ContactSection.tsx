@@ -4,8 +4,14 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { contactSection, offices, site } from '@/data/site';
+import {
+  CONTACT_ALLOWED_OFFICES,
+  CONTACT_EMAIL_REGEX,
+  CONTACT_LIMITS,
+  CONTACT_PHONE_REGEX,
+} from '@/lib/contact';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_OFFICES = new Set<string>(CONTACT_ALLOWED_OFFICES);
 
 export default function ContactSection() {
   const [selectedOfficeId, setSelectedOfficeId] = useState(offices[0].id);
@@ -16,6 +22,7 @@ export default function ContactSection() {
     office: offices[0].country,
     subject: '',
     message: '',
+    companyWebsite: '',
   });
   const [error, setError] = useState<string>('');
   const [sending, setSending] = useState(false);
@@ -57,33 +64,54 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = formData.name.trim();
-    const trimmedEmail = formData.email.trim();
+    const trimmedEmail = formData.email.trim().toLowerCase();
     const trimmedPhone = formData.phone.trim();
     const trimmedSubject = formData.subject.trim();
     const trimmedMessage = formData.message.trim();
+    const trimmedOffice = formData.office.trim();
 
     if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
       setError('Please complete all required fields.');
       return;
     }
-    if (!EMAIL_REGEX.test(trimmedEmail)) {
+    if (trimmedName.length < 2 || trimmedSubject.length < 3 || trimmedMessage.length < 10) {
+      setError('Please provide more details in the form.');
+      return;
+    }
+    if (trimmedName.length > CONTACT_LIMITS.name || trimmedEmail.length > CONTACT_LIMITS.email || trimmedPhone.length > CONTACT_LIMITS.phone || trimmedSubject.length > CONTACT_LIMITS.subject || trimmedMessage.length > CONTACT_LIMITS.message) {
+      setError('One or more fields are too long.');
+      return;
+    }
+    if (!CONTACT_EMAIL_REGEX.test(trimmedEmail)) {
       setError('Please enter a valid email address.');
+      return;
+    }
+    if (trimmedPhone && !CONTACT_PHONE_REGEX.test(trimmedPhone)) {
+      setError('Please enter a valid contact number.');
+      return;
+    }
+    if (!ALLOWED_OFFICES.has(trimmedOffice)) {
+      setError('Please select a valid office.');
       return;
     }
 
     setError('');
     setSending(true);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
           phone: trimmedPhone,
-          office: formData.office,
+          office: trimmedOffice,
           subject: trimmedSubject,
           message: trimmedMessage,
+          companyWebsite: formData.companyWebsite,
         }),
       });
 
@@ -97,20 +125,26 @@ export default function ContactSection() {
         email: trimmedEmail,
         phone: trimmedPhone,
         subject: trimmedSubject,
-        office: formData.office,
+        office: trimmedOffice,
       });
       setFormData({
         name: '',
         email: '',
         phone: '',
-        office: formData.office,
+        office: trimmedOffice,
         subject: '',
         message: '',
+        companyWebsite: '',
       });
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Could not send message.';
-      setError(message === 'Failed to send message' ? 'Could not send message. Please try again.' : message);
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setError('Request timed out. Please try again.');
+      } else {
+        const message = err instanceof Error ? err.message : 'Could not send message. Please try again.';
+        setError(message || 'Could not send message. Please try again.');
+      }
     } finally {
+      window.clearTimeout(timeout);
       setSending(false);
     }
   };
@@ -264,6 +298,18 @@ export default function ContactSection() {
                   noValidate
                   className="space-y-4"
                 >
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-company-website">Company Website</label>
+                    <input
+                      id="contact-company-website"
+                      type="text"
+                      name="companyWebsite"
+                      value={formData.companyWebsite}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
                   {error && (
                     <div
                       role="alert"
@@ -288,6 +334,7 @@ export default function ContactSection() {
                         value={formData.name}
                         onChange={handleChange}
                         required
+                        maxLength={CONTACT_LIMITS.name}
                         className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors"
                       />
                     </div>
@@ -306,6 +353,7 @@ export default function ContactSection() {
                         value={formData.email}
                         onChange={handleChange}
                         required
+                        maxLength={CONTACT_LIMITS.email}
                         className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors"
                       />
                     </div>
@@ -325,6 +373,7 @@ export default function ContactSection() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
+                        maxLength={CONTACT_LIMITS.phone}
                         className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors"
                       />
                     </div>
@@ -366,6 +415,7 @@ export default function ContactSection() {
                       value={formData.subject}
                       onChange={handleChange}
                       required
+                      maxLength={CONTACT_LIMITS.subject}
                       className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors"
                     />
                   </div>
@@ -384,6 +434,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       required
                       rows={4}
+                      maxLength={CONTACT_LIMITS.message}
                       className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors resize-y"
                     />
                   </div>
