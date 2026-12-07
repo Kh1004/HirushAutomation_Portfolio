@@ -12,6 +12,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     office: offices[0].country,
     subject: '',
     message: '',
@@ -20,6 +21,7 @@ export default function ContactSection() {
   const [submittedSummary, setSubmittedSummary] = useState<{
     name: string;
     email: string;
+    phone: string;
     subject: string;
     office: string;
   } | null>(null);
@@ -55,6 +57,7 @@ export default function ContactSection() {
     e.preventDefault();
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
+    const trimmedPhone = formData.phone.trim();
     const trimmedSubject = formData.subject.trim();
     const trimmedMessage = formData.message.trim();
 
@@ -71,12 +74,14 @@ export default function ContactSection() {
     setSubmittedSummary({
       name: trimmedName,
       email: trimmedEmail,
+      phone: trimmedPhone,
       subject: trimmedSubject,
       office: formData.office,
     });
     setFormData({
       name: '',
       email: '',
+      phone: '',
       office: formData.office,
       subject: '',
       message: '',
@@ -199,7 +204,8 @@ export default function ContactSection() {
                   </div>
                   <h3 className="text-[20px] font-bold text-[#111111] mb-2">Message Prepared</h3>
                   <p className="text-[14px] text-[#555555] max-w-[420px] leading-[1.6] mb-5">
-                    {submittedSummary.name} · {submittedSummary.subject} ({submittedSummary.office})
+                    {submittedSummary.name}
+                    {submittedSummary.phone ? ` · ${submittedSummary.phone}` : ''} · {submittedSummary.subject} ({submittedSummary.office})
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <button
@@ -212,6 +218,8 @@ export default function ContactSection() {
                     <a
                       href={`mailto:${site.email}?subject=${encodeURIComponent(
                         submittedSummary.subject
+                      )}&body=${encodeURIComponent(
+                        `Name: ${submittedSummary.name}\nEmail: ${submittedSummary.email}\nContact Number: ${submittedSummary.phone || '-'}\nOffice: ${submittedSummary.office}\nSubject: ${submittedSummary.subject}`
                       )}`}
                       className="px-4 py-2 text-[13px] font-medium text-[#333333] bg-white border border-neutral-300 hover:border-[#B81005] hover:text-[#B81005] rounded-md transition-colors duration-150"
                     >
@@ -276,8 +284,25 @@ export default function ContactSection() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="sm:col-span-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-[13px] font-medium text-[#111111] mb-1.5"
+                      >
+                        Contact Number <span className="text-neutral-400 font-normal">(optional)</span>
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors"
+                      />
+                    </div>
+
+                    <div>
                       <label
                         htmlFor="contact-office"
                         className="block text-[13px] font-medium text-[#111111] mb-1.5"
@@ -298,24 +323,24 @@ export default function ContactSection() {
                         ))}
                       </select>
                     </div>
+                  </div>
 
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="contact-subject"
-                        className="block text-[13px] font-medium text-[#111111] mb-1.5"
-                      >
-                        Subject <span className="text-[#B81005]">*</span>
-                      </label>
-                      <input
-                        id="contact-subject"
-                        type="text"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors"
-                      />
-                    </div>
+                  <div>
+                    <label
+                      htmlFor="contact-subject"
+                      className="block text-[13px] font-medium text-[#111111] mb-1.5"
+                    >
+                      Subject <span className="text-[#B81005]">*</span>
+                    </label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-3.5 py-2.5 text-[14px] text-[#111111] bg-white border border-neutral-300 rounded-md focus:outline-none focus:border-[#B81005] focus:ring-2 focus:ring-[#B81005]/15 transition-colors"
+                    />
                   </div>
 
                   <div>
