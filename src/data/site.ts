@@ -932,11 +932,6 @@ export const footer = {
         'HirushCore App',
       ],
     },
-    {
-      title: 'OFFICES',
-      href: '#contact',
-      items: ['Singapore', 'Sri Lanka'],
-    },
   ] as FooterColumn[],
 };
 

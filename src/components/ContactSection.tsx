@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Globe, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { contactSection, offices, site } from '@/data/site';
 
@@ -179,10 +179,6 @@ export default function ContactSection() {
                 <Mail className="w-4 h-4 text-[#FC542B] shrink-0" />
                 <span>{activeOffice.email}</span>
               </a>
-              <div className="flex items-center gap-3 text-[14px] text-neutral-400">
-                <Globe className="w-4 h-4 text-[#FC542B] shrink-0" />
-                <span>{site.domain}</span>
-              </div>
             </div>
           </div>
 
