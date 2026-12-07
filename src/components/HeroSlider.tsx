@@ -37,7 +37,7 @@ export default function HeroSlider() {
       {/* Full-Viewport Parallax Background */}
       <motion.div
         style={{ y: bgY, scale: bgScale }}
-        className="absolute inset-0 opacity-100 pointer-events-none will-change-transform"
+        className="absolute inset-0 opacity-35 pointer-events-none will-change-transform"
       >
         <Image
           src={hero.backgroundImage}
