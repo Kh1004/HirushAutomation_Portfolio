@@ -52,6 +52,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [{ url: site.logo, type: 'image/png' }],
+    shortcut: [site.logo],
     apple: [{ url: site.logo }],
   },
 };
