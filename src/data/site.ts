@@ -161,7 +161,7 @@ export const offices: Office[] = [
 /* 3. HERO SECTION */
 export const hero = {
   heading: 'Industrial Automation & Control Solutions',
-  subheading: 'PLC • HMI • SCADA • Control Panels',
+  subheading: 'PLC • HMI • SCADA • CONTROL PANEL',
   description:
     'A distinguished Electrical, Control, and Automation company with offices in Singapore and Sri Lanka. We specialize in PLC/HMI/SCADA systems, control panel design and fabrication, IoT solutions, and embedded controller development.',
   primaryCta: { label: 'Explore Services', href: '#services' } as LinkItem,
