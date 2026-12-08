@@ -39,7 +39,7 @@ const Footer = dynamic(() => import('@/components/Footer'), {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white text-[#333333]">
+    <div className="min-h-screen bg-white text-[#333333] overflow-x-hidden">
       <Navbar />
       <main>
         <HeroSlider />

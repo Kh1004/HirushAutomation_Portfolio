@@ -141,22 +141,24 @@ export default function ProjectsSection() {
         </motion.div>
 
         {/* Client Trust Marquee Strip */}
-        <div className="mb-9 py-3.5 border-y border-neutral-200 overflow-hidden bg-[#F6F6F7]/70 -mx-5 px-5 sm:mx-0 sm:px-0 sm:rounded-lg">
-          <motion.div
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-            className="flex items-center gap-10 whitespace-nowrap w-max"
-          >
-            {[...uniqueClients, ...uniqueClients].map((client, idx) => (
-              <div
-                key={`${client}-${idx}`}
-                className="inline-flex items-center gap-2.5 text-[13.5px] font-semibold text-[#444444]"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#B81005]" aria-hidden="true" />
-                <span>{client}</span>
-              </div>
-            ))}
-          </motion.div>
+        <div className="mb-9 py-3.5 border-y border-neutral-200 overflow-hidden bg-[#F6F6F7]/70 sm:rounded-lg">
+          <div className="px-5 sm:px-4">
+            <motion.div
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+              className="flex items-center gap-10 whitespace-nowrap w-max"
+            >
+              {[...uniqueClients, ...uniqueClients].map((client, idx) => (
+                <div
+                  key={`${client}-${idx}`}
+                  className="inline-flex items-center gap-2.5 text-[13.5px] font-semibold text-[#444444]"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B81005]" aria-hidden="true" />
+                  <span>{client}</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </div>
 
         {/* 3 Flagship Visual Spotlights */}
