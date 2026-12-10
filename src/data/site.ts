@@ -130,12 +130,12 @@ export const site = {
 };
 
 export const nav: NavItem[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Tools', href: '#tools' },
-  { label: 'Products', href: '#products' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Trainings', href: '#trainings' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Tools', href: '/#tools' },
+  { label: 'Products', href: '/products' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Trainings', href: '/trainings' },
 ];
 
 /* 2. REGIONAL OFFICES (PHONES, ADDRESSES, EMAIL) */
@@ -164,8 +164,8 @@ export const hero = {
   subheading: 'PLC • HMI • SCADA • CONTROL PANEL',
   description:
     'A distinguished Electrical, Control, and Automation company with offices in Singapore and Sri Lanka. We specialize in PLC/HMI/SCADA systems, control panel design and fabrication, IoT solutions, and embedded controller development.',
-  primaryCta: { label: 'Explore Services', href: '#services' } as LinkItem,
-  secondaryCta: { label: 'Request Consultation', href: '#contact' } as LinkItem,
+  primaryCta: { label: 'Explore Services', href: '/services' } as LinkItem,
+  secondaryCta: { label: 'Request Consultation', href: '/contact' } as LinkItem,
   backgroundImage: heroAutomationImg as ImageSource,
   slides: [
     { id: 'plc', label: 'PLC Programming', image: '/assets/images/services/plc-programming.png' },
@@ -194,7 +194,7 @@ export const about = {
   ],
   capabilities: [
     'Design & engineering',
-    'Implementation',
+    'Project implementation',
     'Testing & commissioning',
     'Maintenance & support',
   ],
@@ -887,7 +887,7 @@ export const footer = {
   columns: [
     {
       title: 'SERVICES',
-      href: '#services',
+      href: '/services',
       items: [
         'PLC Programming',
         'HMI/SCADA Design',
@@ -899,7 +899,7 @@ export const footer = {
     },
     {
       title: 'TRAINING',
-      href: '#trainings',
+      href: '/trainings',
       items: [
         'Industrial Electrical Engineering',
         'PLC Programming and HMI Design',
@@ -909,7 +909,7 @@ export const footer = {
     },
     {
       title: 'TOOLS',
-      href: '#tools',
+      href: '/services',
       items: [
         'AutoCAD',
         'ePlan Electric',
@@ -922,7 +922,7 @@ export const footer = {
     },
     {
       title: 'PRODUCTS',
-      href: '#products',
+      href: '/products',
       items: [
         'HirushCore SCADA',
         'HirushCore Alert',

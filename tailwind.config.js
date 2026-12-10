@@ -15,6 +15,11 @@ module.exports = {
           orange: '#FC542B',
           'orange-alt': '#FB6441',
         },
+        night: '#111315',
+        ink: '#16181B',
+        body: '#4B5157',
+        mist: '#F4F4F2',
+        line: '#E2E2DF',
         site: {
           bg: '#F6F6F7',
           container: '#FFFFFF',

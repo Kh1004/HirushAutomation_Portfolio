@@ -40,7 +40,7 @@ export default function ScrollToTop() {
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#18181B] hover:bg-[#B81005] text-white border border-white/15 shadow-xl flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B81005]"
+          className="fixed bottom-[100px] right-[24px] z-40 w-11 h-11 rounded-full bg-[#16181B] hover:bg-[#B81005] text-white border border-white/15 shadow-xl flex items-center justify-center transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B81005]"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

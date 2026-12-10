@@ -1,11 +1,17 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
 import '../styles/index.css';
+import ChatBubble from '@/components/ChatBubble';
+import Footer from '@/components/Footer';
 import MotionProvider from '@/components/MotionProvider';
+import LoaderScreen from '@/components/LoaderScreen';
+import Navbar from '@/components/Navbar';
+import PageLoader from '@/components/PageLoader';
+import ScrollToTop from '@/components/ScrollToTop';
 import { offices, seo, site } from '@/data/site';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const archivo = Archivo({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-sans',
@@ -59,7 +65,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -100,8 +106,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
       </head>
-      <body suppressHydrationWarning className="bg-white text-[#333333] font-sans antialiased">
-        <MotionProvider>{children}</MotionProvider>
+      <body suppressHydrationWarning className="bg-white text-body font-sans antialiased">
+        <PageLoader>
+          <LoaderScreen />
+        </PageLoader>
+        <MotionProvider>
+          <Navbar />
+          <main className="min-h-screen overflow-x-clip">{children}</main>
+          <Footer />
+          <ScrollToTop />
+          <ChatBubble />
+        </MotionProvider>
       </body>
     </html>
   );
